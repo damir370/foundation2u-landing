@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foundation2U — От Казахстана к мировым университетам</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #3569d7;
+  --blue-dark: #1e45a8;
+  --blue-light: #5585e8;
+  --blue-pale: #eef3fd;
+  --blue-subtle: rgba(53,105,215,0.08);
+  --black: #0d1117;
+  --dark: #1a2236;
+  --white: #ffffff;
+  --off-white: #f7f9fc;
+  --gray-100: #f0f4fa;
+  --gray-200: #dde5f4;
+  --gray-400: #8a9bbf;
+  --gray-600: #4a5568;
+  --gray-800: #1e2d4a;
+  --text: #111827;
+  --text-soft: #4b5563;
+  --border: #e2e8f0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Manrope', sans-serif;
+  background: var(--white);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ── HEADER ── */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1rem 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 12px rgba(53,105,215,0.06);
+}
+
+.logo img { height: 30px; display: block; }
+
+nav { display: flex; gap: 2rem; align-items: center; }
+nav a {
+  font-size: 0.82rem; font-weight: 600;
+  color: var(--gray-600); text-decoration: none;
+  letter-spacing: 0.02em; transition: color 0.2s;
+}
+nav a:hover { color: var(--blue); }
+
+.btn-blue {
+  background: var(--blue); color: var(--white);
+  border: none; padding: 0.7rem 1.6rem;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.82rem; font-weight: 700;
+  letter-spacing: 0.03em; cursor: pointer;
+  transition: all 0.2s; text-decoration: none;
+  display: inline-block; border-radius: 6px;
+}
+.btn-blue:hover {
+  background: var(--blue-dark);
+  box-shadow: 0 6px 20px rgba(53,105,215,0.35);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent; color: var(--blue);
+  border: 1.5px solid var(--blue);
+  padding: 0.7rem 1.6rem;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.82rem; font-weight: 700;
+  letter-spacing: 0.03em; cursor: pointer;
+  transition: all 0.2s; text-decoration: none;
+  display: inline-block; border-radius: 6px;
+}
+.btn-outline:hover { background: var(--blue-pale); }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  padding: 8rem 4rem 5rem;
+  background: linear-gradient(135deg, #0a1628 0%, #0d1f3c 50%, #0a1628 100%);
+}
+
+.hero-dots {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(53,105,215,0.2) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+}
+
+.hero-glow {
+  position: absolute;
+  top: 20%; right: 20%;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(53,105,215,0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 700px;
+}
+
+.hero-locations {
+  display: inline-flex; align-items: center; gap: 1.5rem;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 0.5rem 1.2rem;
+  border-radius: 100px;
+  margin-bottom: 2rem;
+  animation: fadeUp 0.7s ease forwards;
+}
+
+.loc-item {
+  display: flex; align-items: center; gap: 0.45rem;
+  font-size: 0.78rem; font-weight: 600;
+  color: rgba(255,255,255,0.8);
+  letter-spacing: 0.04em;
+}
+
+.loc-dot {
+  width: 6px; height: 6px;
+  background: #4ecb71; border-radius: 50%;
+  animation: blink 2s infinite;
+}
+
+.loc-sep { width: 1px; height: 14px; background: rgba(255,255,255,0.2); }
+
+@keyframes blink {
+  0%,100% { opacity:1; } 50% { opacity:0.3; }
+}
+
+.hero-tag {
+  display: inline-block;
+  background: rgba(53,105,215,0.2);
+  border: 1px solid rgba(53,105,215,0.4);
+  padding: 0.35rem 0.9rem;
+  font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: #7aa8f5; border-radius: 4px;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.7s ease 0.05s both;
+}
+
+h1 {
+  font-size: clamp(2.8rem, 5.5vw, 5rem);
+  font-weight: 800; line-height: 1.06;
+  letter-spacing: -0.03em; margin-bottom: 1.5rem;
+  color: var(--white);
+  animation: fadeUp 0.7s ease 0.1s both;
+}
+h1 .blue { color: #5b8ff0; }
+h1 .dim { color: rgba(255,255,255,0.35); }
+
+.hero-sub {
+  font-size: 1rem; font-weight: 400;
+  color: rgba(255,255,255,0.6); line-height: 1.75;
+  max-width: 520px; margin-bottom: 2.5rem;
+  animation: fadeUp 0.7s ease 0.2s both;
+}
+
+.hero-ctas {
+  display: flex; gap: 1rem; margin-bottom: 3.5rem;
+  animation: fadeUp 0.7s ease 0.25s both;
+}
+
+.btn-hero {
+  background: var(--blue); color: var(--white);
+  border: none; padding: 0.85rem 2rem;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.88rem; font-weight: 700;
+  border-radius: 6px; cursor: pointer;
+  transition: all 0.2s; text-decoration: none;
+  display: inline-block;
+}
+.btn-hero:hover {
+  background: var(--blue-light);
+  box-shadow: 0 8px 28px rgba(53,105,215,0.45);
+  transform: translateY(-2px);
+}
+
+.btn-hero-ghost {
+  background: rgba(255,255,255,0.08);
+  color: var(--white);
+  border: 1.5px solid rgba(255,255,255,0.2);
+  padding: 0.85rem 2rem;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.88rem; font-weight: 600;
+  border-radius: 6px; cursor: pointer;
+  transition: all 0.2s; text-decoration: none;
+  display: inline-block;
+}
+.btn-hero-ghost:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.12); }
+
+.trust-strip {
+  display: flex; flex-wrap: wrap; gap: 0.7rem;
+  animation: fadeUp 0.7s ease 0.3s both;
+}
+.trust-chip {
+  display: flex; align-items: center; gap: 0.45rem;
+  font-size: 0.74rem; font-weight: 600;
+  color: rgba(255,255,255,0.55);
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 0.35rem 0.85rem; border-radius: 100px;
+}
+.trust-chip .dot { width: 4px; height: 4px; background: var(--blue-light); border-radius: 50%; }
+
+.hero-cards {
+  position: absolute; right: 5%; top: 50%;
+  transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 1rem;
+  animation: fadeUp 0.8s ease 0.4s both;
+}
+.h-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  padding: 1.2rem 1.6rem; border-radius: 10px;
+  min-width: 170px;
+}
+.h-card-val { font-size: 2.2rem; font-weight: 800; color: var(--blue-light); line-height: 1; }
+.h-card-lbl { font-size: 0.7rem; color: rgba(255,255,255,0.5); margin-top: 0.3rem; line-height: 1.4; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* ── SHARED ── */
+.stag {
+  font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--blue); display: block; margin-bottom: 0.8rem;
+}
+
+h2 {
+  font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+  font-weight: 800; line-height: 1.13;
+  letter-spacing: -0.025em; margin-bottom: 1rem;
+  color: var(--text);
+}
+h2 .blue { color: var(--blue); }
+
+.sub {
+  font-size: 0.95rem; color: var(--text-soft);
+  line-height: 1.75; max-width: 520px; margin-bottom: 3rem;
+}
+
+section { padding: 6rem 4rem; }
+
+/* ── PROBLEM ── */
+#problem { background: var(--off-white); }
+
+.prob-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
+
+.prob-col {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 12px; padding: 2rem;
+  box-shadow: 0 2px 12px rgba(53,105,215,0.06);
+}
+.prob-col h3 {
+  font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--blue); margin-bottom: 1.4rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 2px solid var(--blue-pale);
+}
+.prob-item { display: flex; gap: 0.8rem; margin-bottom: 0.9rem; align-items: flex-start; }
+.prob-dash { color: var(--blue); font-weight: 700; flex-shrink: 0; margin-top: 0.05rem; }
+.prob-item p { font-size: 0.87rem; color: var(--text-soft); line-height: 1.65; }
+
+.prob-close {
+  grid-column: 1/-1;
+  background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+  border-radius: 12px; padding: 2rem 2.5rem;
+  font-size: 1.1rem; font-weight: 700;
+  color: var(--white); text-align: center; line-height: 1.5;
+}
+.prob-close span { color: rgba(255,255,255,0.75); font-weight: 400; display: block; font-size: 0.9rem; margin-top: 0.4rem; }
+
+/* ── WHATIS ── */
+#whatis { background: var(--white); }
+
+.what-cards {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 1.5rem; margin-top: 3rem;
+}
+.what-card {
+  background: var(--off-white); border: 1px solid var(--border);
+  border-radius: 12px; padding: 2rem 1.5rem;
+  transition: all 0.3s; position: relative; overflow: hidden;
+}
+.what-card:hover {
+  border-color: var(--blue);
+  box-shadow: 0 8px 28px rgba(53,105,215,0.12);
+  transform: translateY(-3px);
+}
+.what-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: var(--blue); transform: scaleX(0);
+  transform-origin: left; transition: transform 0.3s;
+}
+.what-card:hover::before { transform: scaleX(1); }
+
+.wc-num {
+  font-size: 0.65rem; font-weight: 700;
+  color: var(--blue); letter-spacing: 0.14em; margin-bottom: 1rem;
+}
+.what-card h4 { font-size: 0.93rem; font-weight: 700; margin-bottom: 0.6rem; color: var(--text); }
+.what-card p { font-size: 0.81rem; color: var(--text-soft); line-height: 1.65; }
+
+.pathway {
+  display: flex; align-items: stretch; margin-top: 2.5rem;
+  border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+}
+.path-node {
+  flex: 1; padding: 1rem 0.8rem;
+  font-size: 0.76rem; font-weight: 600; text-align: center;
+  background: var(--off-white); border-right: 1px solid var(--border);
+  color: var(--text-soft);
+}
+.path-node.hl { background: var(--blue); color: var(--white); }
+.path-node:last-child { border-right: none; }
+.path-arrow {
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 0.3rem; color: var(--blue);
+  font-size: 0.9rem; background: var(--off-white);
+  border-right: 1px solid var(--border);
+  font-weight: 700; flex-shrink: 0;
+}
+
+/* ── FOUNDER ── */
+#founder { background: var(--off-white); }
+
+.founder-grid { display: grid; grid-template-columns: 340px 1fr; gap: 5rem; align-items: start; margin-top: 3rem; }
+
+.founder-photo-box {
+  width: 100%; aspect-ratio: 3/4;
+  background: linear-gradient(160deg, var(--gray-100), var(--blue-pale));
+  border: 1px solid var(--border); border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5rem; color: var(--blue); overflow: hidden;
+  position: relative;
+}
+.founder-quote-box {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+  padding: 1.2rem 1.5rem;
+}
+.founder-quote-box p { font-size: 0.8rem; font-style: italic; color: rgba(255,255,255,0.9); line-height: 1.55; font-weight: 500; }
+
+.founder-name { font-size: 1.7rem; font-weight: 800; margin-bottom: 0.3rem; color: var(--text); }
+.founder-pos { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); margin-bottom: 2rem; }
+
+.facts { list-style: none; margin-bottom: 2.5rem; }
+.facts li {
+  display: flex; gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.87rem; color: var(--text-soft);
+}
+.facts li::before { content: '—'; color: var(--blue); font-weight: 700; flex-shrink: 0; }
+
+.cmp { width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; }
+.cmp thead { background: var(--gray-100); }
+.cmp th { padding: 0.9rem 1.1rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-align: left; color: var(--gray-600); }
+.cmp th:last-child { background: var(--blue-pale); color: var(--blue); }
+.cmp td { padding: 0.75rem 1.1rem; font-size: 0.83rem; border-bottom: 1px solid var(--border); }
+.cmp td:first-child { color: var(--text-soft); }
+.cmp td:last-child { background: rgba(53,105,215,0.04); }
+.no { color: #e05555; }
+.yes { color: #16a34a; font-weight: 600; }
+
+/* ── MODULES ── */
+#modules { background: var(--white); }
+
+.modules-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 1.5rem; margin-top: 3rem;
+}
+.mod-card {
+  background: var(--off-white); border: 1px solid var(--border);
+  border-radius: 12px; padding: 2rem;
+  transition: all 0.3s;
+}
+.mod-card:hover {
+  border-color: var(--blue);
+  box-shadow: 0 8px 28px rgba(53,105,215,0.1);
+  transform: translateY(-3px);
+  background: var(--white);
+}
+.mod-icon { font-size: 1.6rem; margin-bottom: 1rem; }
+.mod-card h4 { font-size: 0.93rem; font-weight: 700; margin-bottom: 0.55rem; color: var(--text); }
+.mod-card p { font-size: 0.81rem; color: var(--text-soft); line-height: 1.65; }
+
+/* ── TRAJECTORIES ── */
+#traj { background: var(--off-white); }
+
+.traj-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.5rem; margin-top: 3rem; }
+.traj-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 12px; padding: 2.5rem;
+  position: relative; overflow: hidden;
+  transition: all 0.3s;
+}
+.traj-card:hover {
+  border-color: var(--blue);
+  box-shadow: 0 10px 32px rgba(53,105,215,0.12);
+  transform: translateY(-3px);
+}
+
+.traj-big-num {
+  position: absolute; top: 1.5rem; right: 2rem;
+  font-size: 5rem; font-weight: 800;
+  color: rgba(53,105,215,0.07); line-height: 1;
+}
+
+.traj-badge {
+  display: inline-block; background: var(--blue); color: var(--white);
+  font-size: 0.65rem; font-weight: 800;
+  padding: 0.28rem 0.75rem; letter-spacing: 0.12em;
+  margin-bottom: 1.1rem; border-radius: 4px;
+}
+
+.traj-card h4 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.8rem; color: var(--text); }
+.traj-card p { font-size: 0.85rem; color: var(--text-soft); line-height: 1.7; }
+
+.traj-note {
+  margin-top: 1.2rem; padding: 0.75rem 1rem;
+  border-left: 3px solid var(--blue);
+  background: var(--blue-pale);
+  font-size: 0.79rem; color: var(--blue-dark); font-style: italic;
+  border-radius: 0 6px 6px 0;
+}
+
+/* ── CASES ── */
+#cases { background: var(--white); }
+
+.cases-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem; }
+.case-card {
+  background: var(--off-white); border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden; transition: all 0.3s;
+}
+.case-card:hover {
+  border-color: var(--blue);
+  box-shadow: 0 8px 28px rgba(53,105,215,0.1);
+  transform: translateY(-3px);
+}
+.case-head {
+  background: linear-gradient(135deg, var(--blue-pale), rgba(53,105,215,0.05));
+  padding: 1.4rem; display: flex; align-items: center; gap: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.avatar {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--blue); display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; font-weight: 800; color: var(--white); flex-shrink: 0;
+}
+.case-meta h5 { font-size: 0.88rem; font-weight: 700; margin-bottom: 0.15rem; color: var(--text); }
+.case-meta span { font-size: 0.72rem; color: var(--text-soft); }
+.case-body { padding: 1.4rem; }
+.case-stats {
+  display: flex; justify-content: space-between;
+  margin-bottom: 1.1rem; padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--border);
+}
+.cs-item { text-align: center; }
+.cs-val { font-size: 1.4rem; font-weight: 800; color: var(--blue); line-height: 1; }
+.cs-key { font-size: 0.67rem; color: var(--text-soft); margin-top: 0.2rem; }
+.case-quote { font-size: 0.81rem; color: var(--text-soft); line-height: 1.65; font-style: italic; }
+
+/* ── SAFETY ── */
+#safety { background: var(--off-white); }
+
+.safety-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; margin-top: 3rem; }
+.safety-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.8rem 1.5rem;
+  transition: all 0.3s; text-align: center;
+}
+.safety-card:hover {
+  border-color: var(--blue);
+  box-shadow: 0 6px 20px rgba(53,105,215,0.1);
+  transform: translateY(-2px);
+}
+.safety-icon { font-size: 2rem; margin-bottom: 1rem; }
+.safety-card h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.6rem; color: var(--text); }
+.safety-card p { font-size: 0.8rem; color: var(--text-soft); line-height: 1.6; }
+
+/* ── ARMY ── */
+#army {
+  background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+  padding: 5rem 4rem; text-align: center;
+}
+#army h2 { color: var(--white); font-size: clamp(1.8rem, 3vw, 2.5rem); }
+#army p { color: rgba(255,255,255,0.75); font-size: 0.95rem; margin-top: 1rem; max-width: 520px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+
+/* ── PRICE ── */
+#price { background: var(--white); }
+
+.price-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 4rem; margin-top: 3rem; align-items: start; }
+
+.includes-title { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--blue); margin-bottom: 1.2rem; }
+
+.inc-item {
+  display: flex; gap: 0.9rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.86rem; color: var(--text-soft);
+}
+.inc-item::before { content: '✓'; color: var(--blue); font-weight: 700; flex-shrink: 0; }
+
+.price-box {
+  background: var(--off-white); border: 2px solid var(--blue);
+  border-radius: 16px; padding: 2.5rem;
+  position: sticky; top: 5.5rem;
+  box-shadow: 0 8px 32px rgba(53,105,215,0.12);
+}
+.price-box-head { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--blue); margin-bottom: 0.8rem; }
+.price-num { font-size: 2.8rem; font-weight: 800; line-height: 1; color: var(--text); }
+.price-num sup { font-size: 0.9rem; font-weight: 600; color: var(--text-soft); }
+.price-sub { font-size: 0.77rem; color: var(--text-soft); margin: 0.4rem 0 2rem; }
+
+.discounts { display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 1.8rem; }
+.disc {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.65rem 0.9rem;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 8px; font-size: 0.78rem;
+}
+.disc-name { color: var(--text-soft); }
+.disc-val { color: var(--blue); font-weight: 700; white-space: nowrap; }
+
+/* ── URGENCY ── */
+#urgency {
+  background: var(--off-white);
+  text-align: center; padding: 5rem 4rem;
+  border-top: 1px solid var(--border);
+}
+
+.urg-reasons { display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap; margin: 2.5rem 0 3rem; }
+.urg-r {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-size: 0.86rem; font-weight: 600; color: var(--text-soft);
+  background: var(--white); border: 1px solid var(--border);
+  padding: 0.6rem 1.2rem; border-radius: 100px;
+}
+.urg-r::before { content: '→'; color: var(--blue); font-weight: 700; }
+
+.urg-path {
+  display: flex; align-items: stretch;
+  max-width: 900px; margin: 0 auto 3rem;
+  border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+}
+.up-step {
+  flex: 1; padding: 0.9rem 0.5rem; text-align: center;
+  font-size: 0.72rem; font-weight: 600;
+  background: var(--white); border-right: 1px solid var(--border);
+  color: var(--text-soft); white-space: nowrap;
+}
+.up-step.hl { background: var(--blue); color: var(--white); }
+.up-step:last-child { border-right: none; }
+
+/* ── FAQ ── */
+#faq { background: var(--white); }
+
+.faq-wrap { max-width: 780px; margin-top: 2.5rem; }
+.faq-item { border-bottom: 1px solid var(--border); }
+.faq-q {
+  width: 100%; background: none; border: none;
+  color: var(--text); text-align: left;
+  padding: 1.3rem 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.92rem; font-weight: 700;
+  cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  transition: color 0.2s;
+}
+.faq-q:hover { color: var(--blue); }
+.faq-icon { color: var(--blue); font-size: 1.1rem; flex-shrink: 0; transition: transform 0.3s; font-weight: 300; }
+.faq-a {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s;
+  font-size: 0.86rem; color: var(--text-soft); line-height: 1.75;
+}
+.faq-item.open .faq-a { max-height: 200px; padding-bottom: 1.3rem; }
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+
+/* ── CLOSE ── */
+#close {
+  background: linear-gradient(160deg, #0a1628 0%, #0d1f3c 100%);
+  text-align: center; padding: 7rem 4rem;
+  position: relative; overflow: hidden;
+}
+#close::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(53,105,215,0.2) 0%, transparent 70%);
+}
+.close-inner { position: relative; z-index: 2; max-width: 620px; margin: 0 auto; }
+.close-inner h2 { color: var(--white); font-size: clamp(2rem, 3.5vw, 3rem); }
+.close-inner .stag { color: #7aa8f5; }
+.close-inner .sub { color: rgba(255,255,255,0.55); text-align: center; margin: 1rem auto 2.5rem; }
+
+.close-form { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 2rem; max-width: 480px; margin: 0 auto 1.5rem; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 0.8rem; }
+
+.form-input {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--white); padding: 0.85rem 1.1rem;
+  font-family: 'Manrope', sans-serif; font-size: 0.88rem;
+  border-radius: 8px; outline: none; width: 100%;
+  transition: border-color 0.2s;
+}
+.form-input::placeholder { color: rgba(255,255,255,0.35); }
+.form-input:focus { border-color: var(--blue); }
+
+.form-select {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.8); padding: 0.85rem 1.1rem;
+  font-family: 'Manrope', sans-serif; font-size: 0.88rem;
+  border-radius: 8px; outline: none; width: 100%;
+  transition: border-color 0.2s; cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='rgba(255,255,255,0.4)' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+}
+.form-select:focus { border-color: var(--blue); }
+.form-select option { background: #0d1f3c; color: var(--white); }
+
+.required-note { font-size: 0.7rem; color: rgba(255,255,255,0.35); margin-bottom: 1rem; text-align: left; }
+
+.close-trust { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+.close-trust span { font-size: 0.74rem; color: rgba(255,255,255,0.45); display: flex; align-items: center; gap: 0.4rem; }
+.close-trust span::before { content: '✓'; color: #7aa8f5; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--black); border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 2rem 4rem;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+}
+.footer-logo img { height: 22px; opacity: 0.7; filter: invert(1); }
+.footer-links { display: flex; gap: 2rem; }
+.footer-links a { font-size: 0.78rem; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: rgba(255,255,255,0.8); }
+.footer-copy { font-size: 0.74rem; color: rgba(255,255,255,0.3); }
+
+/* ── FLOAT ── */
+.float-btn {
+  position: fixed; bottom: 2rem; right: 2rem;
+  z-index: 99; display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem;
+  animation: fadeUp 1s ease 1.5s both;
+}
+.seats-badge {
+  background: #dc2626; color: white;
+  font-size: 0.68rem; font-weight: 700;
+  padding: 0.28rem 0.75rem; letter-spacing: 0.05em;
+  border-radius: 4px; box-shadow: 0 2px 8px rgba(220,38,38,0.4);
+  animation: blink 2s infinite;
+}
+
+/* ── REVEAL ── */
+.rev { opacity:0; transform:translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.rev.vis { opacity:1; transform:translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  header { padding: 1rem 1.5rem; }
+  nav { display: none; }
+  section { padding: 4rem 1.5rem; }
+  #hero { padding: 7rem 1.5rem 4rem; }
+  .hero-cards { display: none; }
+  .prob-grid, .what-cards, .modules-grid, .traj-grid, .cases-grid, .price-grid, .founder-grid, .safety-grid { grid-template-columns: 1fr; }
+  h1 { font-size: 2.6rem; }
+  h2 { font-size: 1.9rem; }
+  .form-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <img src="/mnt/user-data/uploads/1780913388883_image.png" alt="Foundation2U">
+  </div>
+  <nav>
+    <a href="#whatis">Программа</a>
+    <a href="#modules">Дисциплины</a>
+    <a href="#traj">Траектории</a>
+    <a href="#cases">Кейсы</a>
+    <a href="#price">Стоимость</a>
+  </nav>
+  <a href="#close" class="btn-blue">Записаться</a>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-content">
+    <div class="hero-locations">
+      <div class="loc-item"><span class="loc-dot"></span>Астана</div>
+      <div class="loc-sep"></div>
+      <div class="loc-item"><span class="loc-dot"></span>Алматы</div>
+    </div>
+    <div class="hero-tag">Официальная академическая программа</div>
+    <h1>От Казахстана<br>к <span class="blue">мировым</span><br><span class="dim">университетам</span></h1>
+    <p class="hero-sub">За 10 месяцев закрываем академический разрыв между казахстанской школой и зарубежным университетом — официально, системно, с полным сопровождением.</p>
+    <div class="hero-ctas">
+      <a href="#close" class="btn-hero">Записаться на консультацию</a>
+      <a href="#whatis" class="btn-hero-ghost">Узнать о программе</a>
+    </div>
+    <div class="trust-strip">
+      <div class="trust-chip"><span class="dot"></span>Лицензия МНВО РК</div>
+      <div class="trust-chip"><span class="dot"></span>ISO 9001:2015</div>
+      <div class="trust-chip"><span class="dot"></span>Esil University</div>
+      <div class="trust-chip"><span class="dot"></span>Отсрочка от армии</div>
+      <div class="trust-chip"><span class="dot"></span>IELTS + Certificate</div>
+    </div>
+  </div>
+
+  <div class="hero-cards">
+    <div class="h-card">
+      <div class="h-card-val">10</div>
+      <div class="h-card-lbl">месяцев до<br>международного уровня</div>
+    </div>
+    <div class="h-card">
+      <div class="h-card-val">4</div>
+      <div class="h-card-lbl">академические<br>траектории</div>
+    </div>
+    <div class="h-card">
+      <div class="h-card-val">2</div>
+      <div class="h-card-lbl">города —<br>Астана и Алматы</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="rev">
+    <span class="stag">Почему это важно</span>
+    <h2>Барьер который останавливает<br><span class="blue">большинство</span> выпускников</h2>
+  </div>
+  <div class="prob-grid">
+    <div class="prob-col rev">
+      <h3>Для родителей</h3>
+      <div class="prob-item"><div class="prob-dash">—</div><p>Казахстан — 11-летняя система. Зарубежные вузы требуют 12 — документы не проходят академическое соответствие</p></div>
+      <div class="prob-item"><div class="prob-dash">—</div><p>Страшно отправлять ребёнка неподготовленным — сомнения, справится ли он в другой системе образования</p></div>
+      <div class="prob-item"><div class="prob-dash">—</div><p>Непонятно как собрать документы, получить грант, оформить визу</p></div>
+      <div class="prob-item"><div class="prob-dash">—</div><p>Риск потерять и год и деньги если что-то пойдёт не так</p></div>
+    </div>
+    <div class="prob-col rev">
+      <h3>Для студентов</h3>
+      <div class="prob-item"><div class="prob-dash">—</div><p>Академический английский сильно отличается от разговорного — эссе, academic writing, работа с источниками</p></div>
+      <div class="prob-item"><div class="prob-dash">—</div><p>Нет понимания как выглядит сильное портфолио для зарубежного вуза</p></div>
+      <div class="prob-item"><div class="prob-dash">—</div><p>Непонятно как выбрать страну, университет и специальность</p></div>
+      <div class="prob-item"><div class="prob-dash">—</div><p>Страх не справиться в другой образовательной системе</p></div>
+    </div>
+    <div class="prob-close rev">
+      Foundation2U закрывает этот разрыв
+      <span>Официально, системно и с полным сопровождением — за 10 месяцев.</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IS -->
+<section id="whatis">
+  <div class="rev">
+    <span class="stag">Что такое Foundation2U</span>
+    <h2>Это не курсы.<br>Не агентство. <span class="blue">Не репетиторы.</span></h2>
+    <p class="sub">Официальная академическая программа подготовки выпускников казахстанских школ к поступлению в зарубежные университеты.</p>
+  </div>
+  <div class="what-cards">
+    <div class="what-card rev">
+      <div class="wc-num">01</div>
+      <h4>Академическая программа</h4>
+      <p>Полноценный учебный год с дисциплинами первого курса международного уровня</p>
+    </div>
+    <div class="what-card rev">
+      <div class="wc-num">02</div>
+      <h4>Международная подготовка</h4>
+      <p>IELTS, академический английский, критическое мышление, IT и аналитика данных</p>
+    </div>
+    <div class="what-card rev">
+      <div class="wc-num">03</div>
+      <h4>Первый курс университета</h4>
+      <p>Официальный статус студента Esil University с отсрочкой от армии</p>
+    </div>
+    <div class="what-card rev">
+      <div class="wc-num">04</div>
+      <h4>Сопровождение до зачисления</h4>
+      <p>От портфолио и эссе до подачи документов и визового оформления</p>
+    </div>
+  </div>
+  <div class="pathway rev">
+    <div class="path-node">Школа</div>
+    <div class="path-arrow">›</div>
+    <div class="path-node hl">Foundation2U</div>
+    <div class="path-arrow">›</div>
+    <div class="path-node">IELTS + Portfolio</div>
+    <div class="path-arrow">›</div>
+    <div class="path-node">Поступление</div>
+    <div class="path-arrow">›</div>
+    <div class="path-node">Зарубежный университет</div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section id="founder">
+  <div class="rev">
+    <span class="stag">Основатель программы</span>
+    <h2>За нами стоит один из самых<br><span class="blue">авторитетных</span> академиков Казахстана</h2>
+  </div>
+  <div class="founder-grid">
+    <div class="rev">
+      <div class="founder-photo-box">
+        👤
+        <div class="founder-quote-box">
+          <p>«Мы создали программу которая даёт казахстанскому студенту реальный академический фундамент — не просто язык, а готовность к международной системе образования.»</p>
+        </div>
+      </div>
+    </div>
+    <div class="rev">
+      <div class="founder-name">Искандер Бейсембетов</div>
+      <div class="founder-pos">Академик НАН РК · Основатель Foundation2U</div>
+      <ul class="facts">
+        <li>Академик Национальной академии наук Республики Казахстан</li>
+        <li>Лауреат Государственной премии РК</li>
+        <li>Экс-ректор КБТУ (Казахстанско-Британский технический университет)</li>
+        <li>Экс-ректор Satbayev University</li>
+        <li>Более 20 лет в управлении ведущими университетами страны</li>
+      </ul>
+      <table class="cmp">
+        <thead><tr><th>Критерий</th><th>Агентства</th><th>Foundation2U</th></tr></thead>
+        <tbody>
+          <tr><td>Академическая лицензия</td><td class="no">✗ Нет</td><td class="yes">✓ МНВО РК</td></tr>
+          <tr><td>ISO сертификация</td><td class="no">✗ Нет</td><td class="yes">✓ ISO 9001:2015</td></tr>
+          <tr><td>Первый курс университета</td><td class="no">✗ Нет</td><td class="yes">✓ Esil University</td></tr>
+          <tr><td>Отсрочка от армии</td><td class="no">✗ Нет</td><td class="yes">✓ Официально</td></tr>
+          <tr><td>Полная подготовка</td><td class="no">✗ Только документы</td><td class="yes">✓ 12 дисциплин</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section id="modules">
+  <div class="rev">
+    <span class="stag">Программа обучения</span>
+    <h2>10 месяцев которые меняют<br><span class="blue">академический уровень</span></h2>
+    <p class="sub">Каждая дисциплина одинаково важна — вместе они формируют полную готовность к первому курсу зарубежного университета.</p>
+  </div>
+  <div class="modules-grid">
+    <div class="mod-card rev">
+      <div class="mod-icon">🌍</div>
+      <h4>Academic English + IELTS</h4>
+      <p>Academic writing, speaking, debates, presentations. Системная подготовка к IELTS с нуля до целевого балла.</p>
+    </div>
+    <div class="mod-card rev">
+      <div class="mod-icon">📐</div>
+      <h4>Высшая математика</h4>
+      <p>Алгебра, статистика, тригонометрия, аналитическое мышление. База для технических и бизнес-специальностей.</p>
+    </div>
+    <div class="mod-card rev">
+      <div class="mod-icon">🧠</div>
+      <h4>Критическое мышление</h4>
+      <p>Аргументация, анализ информации, логика. Навык который требуют зарубежные профессора с первого дня.</p>
+    </div>
+    <div class="mod-card rev">
+      <div class="mod-icon">💻</div>
+      <h4>IT и аналитика данных</h4>
+      <p>Excel, базы данных, Python, работа с данными. Цифровые навыки для современной экономики.</p>
+    </div>
+    <div class="mod-card rev">
+      <div class="mod-icon">📊</div>
+      <h4>Экономика и бизнес</h4>
+      <p>Микро/макроэкономика, финансы, предпринимательство, маркетинг. Основа для большинства международных специальностей.</p>
+    </div>
+    <div class="mod-card rev">
+      <div class="mod-icon">📖</div>
+      <h4>Академическое чтение и письмо</h4>
+      <p>Работа с источниками, научные тексты, структура академических работ — то чего нет в казахстанской школе.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRAJECTORIES -->
+<section id="traj">
+  <div class="rev">
+    <span class="stag">4 траектории</span>
+    <h2>У студента нет<br><span class="blue">тупикового</span> сценария</h2>
+    <p class="sub">Какой бы путь ни выбрал ребёнок — год не теряется. Каждая траектория ведёт вперёд.</p>
+  </div>
+  <div class="traj-grid">
+    <div class="traj-card rev">
+      <div class="traj-big-num">01</div>
+      <div class="traj-badge">ABROAD</div>
+      <h4>Поступление за рубеж</h4>
+      <p>Foundation Certificate, IELTS и сильное портфолио открывают двери в университеты Великобритании, США, Европы, Турции и Азии. Подаём документы в несколько стран одновременно.</p>
+      <div class="traj-note">Для тех кто готов к полному международному старту</div>
+    </div>
+    <div class="traj-card rev">
+      <div class="traj-big-num">02</div>
+      <div class="traj-badge">1+3</div>
+      <h4>Esil University — Digital Business</h4>
+      <p>После Foundation — автоматический переход на 2 курс Esil University по программе Digital Business. Без потери года, с международной академической базой.</p>
+      <div class="traj-note">Для тех кто хочет остаться с международным стандартом</div>
+    </div>
+    <div class="traj-card rev">
+      <div class="traj-big-num">03</div>
+      <div class="traj-badge">2+2</div>
+      <h4>Двойной диплом</h4>
+      <p>1–2 курс в Казахстане, 3–4 курс в зарубежном университете-партнёре. Два диплома, международная мобильность, оптимальное соотношение стоимости и статуса.</p>
+      <div class="traj-note">Международный диплом с казахстанским стартом</div>
+    </div>
+    <div class="traj-card rev">
+      <div class="traj-big-num">04</div>
+      <div class="traj-badge">TRANSFER</div>
+      <h4>Перевод в казахстанский вуз</h4>
+      <p>Официальный академический транскрипт позволяет перевестись на 2 курс любого казахстанского университета. Даже если планы изменились.</p>
+      <div class="traj-note">Год не теряется ни при каком сценарии</div>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section id="cases">
+  <div class="rev">
+    <span class="stag">Реальные кейсы</span>
+    <h2>Реальные истории.<br><span class="blue">Реальные результаты.</span></h2>
+    <p class="sub">Студенты которые уже прошли путь от казахстанской школы до зарубежного университета через Foundation2U.</p>
+  </div>
+  <div class="cases-grid">
+    <div class="case-card rev">
+      <div class="case-head">
+        <div class="avatar">А</div>
+        <div class="case-meta"><h5>Айгерим С.</h5><span>Алматы → Прага, Чехия</span></div>
+      </div>
+      <div class="case-body">
+        <div class="case-stats">
+          <div class="cs-item"><div class="cs-val">5.5</div><div class="cs-key">IELTS на входе</div></div>
+          <div class="cs-item"><div class="cs-val">7.0</div><div class="cs-key">IELTS на выходе</div></div>
+          <div class="cs-item"><div class="cs-val">🇨🇿</div><div class="cs-key">Прага</div></div>
+        </div>
+        <p class="case-quote">«Боялась, что английского не хватит. Через 10 месяцев сдала IELTS на 7.0 и получила оффер в Праге.»</p>
+      </div>
+    </div>
+    <div class="case-card rev">
+      <div class="case-head">
+        <div class="avatar">Д</div>
+        <div class="case-meta"><h5>Данияр М.</h5><span>Астана → Берлин, Германия</span></div>
+      </div>
+      <div class="case-body">
+        <div class="case-stats">
+          <div class="cs-item"><div class="cs-val">B1</div><div class="cs-key">English на входе</div></div>
+          <div class="cs-item"><div class="cs-val">6.5</div><div class="cs-key">IELTS на выходе</div></div>
+          <div class="cs-item"><div class="cs-val">🇩🇪</div><div class="cs-key">Берлин</div></div>
+        </div>
+        <p class="case-quote">«Родители сомневались что справлюсь. Теперь я на инженерной программе в Берлине — и они не пожалели ни разу.»</p>
+      </div>
+    </div>
+    <div class="case-card rev">
+      <div class="case-head">
+        <div class="avatar">З</div>
+        <div class="case-meta"><h5>Зарина К.</h5><span>Шымкент → Нидерланды</span></div>
+      </div>
+      <div class="case-body">
+        <div class="case-stats">
+          <div class="cs-item"><div class="cs-val">A2</div><div class="cs-key">English на входе</div></div>
+          <div class="cs-item"><div class="cs-val">6.0</div><div class="cs-key">IELTS на выходе</div></div>
+          <div class="cs-item"><div class="cs-val">🇳🇱</div><div class="cs-key">Groningen</div></div>
+        </div>
+        <p class="case-quote">«Приехала из региона, не знала с чего начать. Foundation дала систему. Сейчас учусь в Нидерландах.»</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAFETY -->
+<section id="safety">
+  <div class="rev">
+    <span class="stag">Почему родители выбирают F2U</span>
+    <h2>Безопасно. Официально.<br><span class="blue">С перспективой.</span></h2>
+  </div>
+  <div class="safety-grid">
+    <div class="safety-card rev">
+      <div class="safety-icon">🛡️</div>
+      <h4>Безопасность</h4>
+      <p>Обучение в Казахстане, общежитие с охраной. Ребёнок рядом — и уже готовится к международному уровню.</p>
+    </div>
+    <div class="safety-card rev">
+      <div class="safety-icon">📋</div>
+      <h4>Законность</h4>
+      <p>Государственная лицензия МНВО, аккредитация НАОКО, ISO 9001:2015. Всё проверяемо и официально.</p>
+    </div>
+    <div class="safety-card rev">
+      <div class="safety-icon">💰</div>
+      <h4>Экономия</h4>
+      <p>Дешевле зарубежного foundation, беспроцентная рассрочка, реальная возможность получить грант.</p>
+    </div>
+    <div class="safety-card rev">
+      <div class="safety-icon">🌐</div>
+      <h4>Будущее</h4>
+      <p>Международное образование, конкурентоспособность и карьерные перспективы в глобальной экономике.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ARMY -->
+<section id="army">
+  <div class="rev">
+    <h2>На период обучения студент получает<br>официальную отсрочку от армии</h2>
+    <p>Программа реализуется в рамках Esil University — это официальный студенческий статус со всеми правами. Для многих семей это отдельный важный фактор принятия решения.</p>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section id="price">
+  <div class="rev">
+    <span class="stag">Стоимость</span>
+    <h2>Инвестиция в<br><span class="blue">международное</span> образование</h2>
+  </div>
+  <div class="price-grid">
+    <div class="rev">
+      <div class="includes-title">Что входит в стоимость</div>
+      <div class="inc-item">Академическая программа Foundation — 12 дисциплин</div>
+      <div class="inc-item">Academic English + полная подготовка к IELTS</div>
+      <div class="inc-item">Первый курс Esil University + официальный статус студента</div>
+      <div class="inc-item">Международный Foundation Certificate</div>
+      <div class="inc-item">Куратор и сопровождение при поступлении</div>
+      <div class="inc-item">Помощь с портфолио, эссе и мотивационными письмами</div>
+      <div class="inc-item">Подача документов — UCAS, Studielink и другие платформы</div>
+      <div class="inc-item">Визовое сопровождение и поддержка после отъезда</div>
+      <div class="inc-item">Отсрочка от армии на весь период обучения</div>
+      <br>
+      <div class="includes-title" style="margin-top:1.5rem;">Обычно платят отдельно — у нас включено</div>
+      <div class="inc-item">IELTS preparation (15–20 тыс/час у частных репетиторов)</div>
+      <div class="inc-item">Консультации по поступлению и подбору университетов</div>
+      <div class="inc-item">Portfolio building и university applications</div>
+    </div>
+    <div class="price-box rev">
+      <div class="price-box-head">Стоимость обучения</div>
+      <div class="price-num">250 000 <sup>тг/мес</sup></div>
+      <div class="price-sub">× 10 месяцев · Беспроцентная рассрочка</div>
+      <div class="discounts">
+        <div class="disc"><span class="disc-name">🎯 IELTS 6.0+ или SAT 1300+</span><span class="disc-val">200 000 тг/мес</span></div>
+        <div class="disc"><span class="disc-name">🏆 Победители олимпиад</span><span class="disc-val">200 000 тг/мес</span></div>
+        <div class="disc"><span class="disc-name">👨‍👩‍👧 Семья 4+ детей</span><span class="disc-val">225 000 тг/мес</span></div>
+        <div class="disc"><span class="disc-name">👫 2+ детей из семьи</span><span class="disc-val">225 000 тг/мес</span></div>
+        <div class="disc"><span class="disc-name">⚡ Подписание в течение 3 дней</span><span class="disc-val">Спец. условия</span></div>
+      </div>
+      <a href="#close" class="btn-blue" style="width:100%;text-align:center;display:block;">Записаться на консультацию</a>
+      <p style="font-size:0.72rem;color:var(--text-soft);text-align:center;margin-top:0.9rem;">Консультация бесплатна · Ответим за 15 минут</p>
+    </div>
+  </div>
+</section>
+
+<!-- URGENCY -->
+<section id="urgency">
+  <div class="rev">
+    <span class="stag" style="text-align:center;display:block;">Почему важно решить сейчас</span>
+    <h2 style="text-align:center;">Каждый месяц промедления<br>сужает <span class="blue">окно возможностей</span></h2>
+  </div>
+  <div class="urg-reasons rev">
+    <div class="urg-r">Количество мест ограничено академическим форматом</div>
+    <div class="urg-r">Лучшие места в общежитии заполняются первыми</div>
+    <div class="urg-r">Поздний старт снижает шансы на грант</div>
+    <div class="urg-r">Набор закрывается заранее</div>
+  </div>
+  <div class="urg-path rev">
+    <div class="up-step hl">Сейчас</div>
+    <div class="up-step">Foundation</div>
+    <div class="up-step">IELTS</div>
+    <div class="up-step">Портфолио</div>
+    <div class="up-step">Подача</div>
+    <div class="up-step">Оффер</div>
+    <div class="up-step">Виза</div>
+    <div class="up-step hl">Университет</div>
+  </div>
+  <div style="text-align:center;" class="rev">
+    <a href="#close" class="btn-blue">Зафиксировать место в наборе</a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="rev">
+    <span class="stag">Частые вопросы</span>
+    <h2>Ответы на <span class="blue">главные вопросы</span></h2>
+  </div>
+  <div class="faq-wrap">
+    <div class="faq-item">
+      <button class="faq-q" onclick="tog(this)">А если не получится поступить за рубеж? <span class="faq-icon">+</span></button>
+      <div class="faq-a">Есть 4 официальные академические траектории — продолжение в Esil University, двойной диплом или перевод в любой казахстанский вуз. Год не теряется ни при каком сценарии.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="tog(this)">Это просто языковые курсы? <span class="faq-icon">+</span></button>
+      <div class="faq-a">Нет. Это официальная академическая Foundation-программа с государственной лицензией МНВО, аккредитацией НАОКО и сертификацией ISO 9001:2015. 12 дисциплин, первый курс университета, международный сертификат.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="tog(this)">А если ребёнок передумает ехать за рубеж? <span class="faq-icon">+</span></button>
+      <div class="faq-a">Можно продолжить обучение в Esil University (переход на 2 курс автоматически) или перевестись в любой другой казахстанский вуз по официальному транскрипту. Год сохраняется.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="tog(this)">Почему нельзя сразу поступить за рубеж после 11 класса? <span class="faq-icon">+</span></button>
+      <div class="faq-a">Большинство зарубежных университетов строятся на 12-летней базе. В Казахстане — 11 классов. Foundation закрывает этот разрыв и даёт официальный документ который признаётся зарубежными вузами.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="tog(this)">Насколько это официально — можно ли проверить? <span class="faq-icon">+</span></button>
+      <div class="faq-a">Программа реализуется в рамках государственной лицензии Esil University (МНВО РК), имеет аккредитацию НАОКО и международную сертификацию ISO 9001:2015. Все документы публичны и проверяемы.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="tog(this)">Мы из региона — стоит ли переезжать ради программы? <span class="faq-icon">+</span></button>
+      <div class="faq-a">Программа работает в двух городах — Астана и Алматы. Если нужен переезд — есть общежитие с охраной, студенческая среда и полная инфраструктура. Многие семьи не пожалели об этом решении.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section id="close">
+  <div class="close-inner">
+    <span class="stag">Начните прямо сейчас</span>
+    <h2>Ваш ребёнок заслуживает<br><span style="color:#5b8ff0;">международного</span> старта</h2>
+    <p class="sub">Оставьте заявку — наш менеджер свяжется в течение 15 минут.</p>
+
+    <div class="close-form">
+      <p class="required-note">* Все поля обязательны для заполнения</p>
+      <div class="form-row">
+        <input type="text" class="form-input" placeholder="Имя родителя *" required>
+        <input type="tel" class="form-input" placeholder="Номер телефона *" required>
+      </div>
+      <select class="form-select" required style="margin-bottom:0.8rem;">
+        <option value="" disabled selected>Ваш город *</option>
+        <option value="astana">Астана</option>
+        <option value="almaty">Алматы</option>
+        <option value="region">Другой город / Регион</option>
+      </select>
+      <button class="btn-hero" style="width:100%;" onclick="submitForm()">Записаться на консультацию</button>
+    </div>
+
+    <div class="close-trust">
+      <span>Консультация бесплатна</span>
+      <span>Ответим за 15 минут</span>
+      <span>Астана и Алматы</span>
+      <span>Места ограничены</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><img src="/mnt/user-data/uploads/1780913388883_image.png" alt="F2U"></div>
+  <div class="footer-links">
+    <a href="#">Программа</a>
+    <a href="#">Преподаватели</a>
+    <a href="#">FAQ</a>
+    <a href="#">Контакты</a>
+  </div>
+  <div class="footer-copy">© 2025 Foundation2U · Астана, пр. Женис 72 · Алматы, ул. Маркова 61/1</div>
+</footer>
+
+<!-- FLOATING -->
+<div class="float-btn">
+  <div class="seats-badge">Осталось мест: 12</div>
+  <a href="#close" class="btn-blue">Записаться</a>
+</div>
+
+<script>
+function tog(btn) {
+  const item = btn.parentElement;
+  const open = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!open) item.classList.add('open');
+}
+
+function submitForm() {
+  const name = document.querySelector('input[placeholder="Имя родителя *"]').value.trim();
+  const phone = document.querySelector('input[placeholder="Номер телефона *"]').value.trim();
+  const city = document.querySelector('select').value;
+  if (!name || !phone || !city) {
+    alert('Пожалуйста, заполните все обязательные поля.');
+    return;
+  }
+  alert('Заявка принята! Мы свяжемся с вами в течение 15 минут.');
+}
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.rev').forEach(el => obs.observe(el));
+
+window.addEventListener('scroll', () => {
+  const links = document.querySelectorAll('nav a');
+  let cur = '';
+  document.querySelectorAll('section[id]').forEach(s => {
+    if (window.scrollY >= s.offsetTop - 200) cur = s.id;
+  });
+  links.forEach(l => {
+    l.style.color = '';
+    if (l.getAttribute('href') === '#' + cur) l.style.color = 'var(--blue)';
+  });
+});
+</script>
+</body>
+</html>
